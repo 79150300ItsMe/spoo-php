@@ -1,0 +1,43 @@
+RewriteEngine On
+RewriteBase /
+
+# Force HTTPS (uncomment on production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Block access to sensitive files
+RewriteRule ^config\.php$ - [F,L]
+RewriteRule ^config\.sample\.php$ - [F,L]
+RewriteRule ^includes/ - [F,L]
+RewriteRule ^sql/ - [F,L]
+# Note: Delete install.php after setup! Uncomment below to block it:
+# RewriteRule ^install\.php$ - [F,L]
+
+# Serve existing files & directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# API endpoints
+RewriteRule ^api/shorten$ api/shorten.php [L,QSA]
+RewriteRule ^api/bulk-shorten$ api/bulk-shorten.php [L,QSA]
+RewriteRule ^api/urls$ api/urls.php [L,QSA]
+RewriteRule ^api/urls/(.+)$ api/urls.php?id=$1 [L,QSA]
+RewriteRule ^api/stats/(.+)$ api/stats.php?alias=$1 [L,QSA]
+
+# Auth routes
+RewriteRule ^login$ auth/login.php [L]
+RewriteRule ^register$ auth/register.php [L]
+RewriteRule ^logout$ auth/logout.php [L]
+RewriteRule ^verify$ auth/verify.php [L]
+
+# Dashboard routes
+RewriteRule ^dashboard$ dashboard/index.php [L]
+RewriteRule ^dashboard/links$ dashboard/links.php [L]
+RewriteRule ^dashboard/stats/(.+)$ dashboard/stats.php?alias=$1 [L]
+
+# Password wall
+RewriteRule ^password/(.+)$ templates/password-wall.php?alias=$1 [L]
+
+# Short URL redirect (catch-all — MUST be last)
+RewriteRule ^([a-zA-Z0-9_-]+)$ redirect.php?alias=$1 [L,QSA]

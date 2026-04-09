@@ -1,0 +1,5 @@
+/* Auth pages reuse style.css — this is just a placeholder for overrides */
+.page-auth {
+    background: var(--bg);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,.08), transparent 60%);
+}
